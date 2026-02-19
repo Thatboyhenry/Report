@@ -1,0 +1,199 @@
+# Create a modern, corporate-style Departmental Report Word document
+
+
+
+from docx import Document
+
+from docx.shared import Pt, Inches
+
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+
+from docx.enum.table import WD_TABLE_ALIGNMENT
+
+from docx.oxml import OxmlElement
+
+from docx.oxml.ns import qn
+
+
+
+# Create document
+
+document = Document()
+
+
+
+# ===== Cover Title =====
+
+title = document.add_heading("DEPARTMENTAL PERFORMANCE & TASK REPORT", level=1)
+
+title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+
+
+subtitle = document.add_paragraph("Structured Weekly / Monthly Operational Reporting Template")
+
+subtitle.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+
+
+document.add_paragraph("\n")
+
+
+
+# ===== Report Information Section =====
+
+info_table = document.add_table(rows=2, cols=4)
+
+info_table.alignment = WD_TABLE_ALIGNMENT.CENTER
+
+info_table.style = "Table Grid"
+
+
+
+info_table.rows[0].cells[0].text = "Company Name:"
+
+info_table.rows[0].cells[1].text = "________________________"
+
+info_table.rows[0].cells[2].text = "Reporting Period:"
+
+info_table.rows[0].cells[3].text = "________________________"
+
+
+
+info_table.rows[1].cells[0].text = "Prepared By:"
+
+info_table.rows[1].cells[1].text = "________________________"
+
+info_table.rows[1].cells[2].text = "Submission Date:"
+
+info_table.rows[1].cells[3].text = "________________________"
+
+
+
+document.add_paragraph("\n")
+
+
+
+# ===== Departments =====
+
+departments = [
+
+    "ADMINISTRATION",
+
+    "OPERATIONS",
+
+    "GRAPHICS & DESIGN",
+
+    "MARKETING",
+
+    "INFORMATION TECHNOLOGY (IT)",
+
+    "MEDIA & COMMUNICATIONS",
+
+    "FINANCE & ACCOUNTS",
+
+    "OTHERS"
+
+]
+
+
+
+def add_department_section(name):
+
+    document.add_heading(name, level=2)
+
+    
+
+    intro = document.add_paragraph(
+
+        "Kindly provide detailed, measurable, and concise information for the reporting period."
+
+    )
+
+    
+
+    table = document.add_table(rows=6, cols=2)
+
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+
+    table.style = "Table Grid"
+
+    
+
+    labels = [
+
+        "1. Assigned Duties / Core Responsibilities",
+
+        "2. Tasks Successfully Completed",
+
+        "3. Tasks Pending",
+
+        "4. Reasons for Pending Tasks",
+
+        "5. Expected Challenges (Upcoming Period)",
+
+        "6. Expected Outcomes / Targets"
+
+    ]
+
+    
+
+    for i, label in enumerate(labels):
+
+        table.rows[i].cells[0].text = label
+
+        table.rows[i].cells[1].text = "Provide detailed response here..."
+
+    
+
+    document.add_paragraph("\n")
+
+
+
+for dept in departments:
+
+    add_department_section(dept)
+
+
+
+# ===== Executive Summary Section =====
+
+document.add_heading("EXECUTIVE SUMMARY (Management Use Only)", level=2)
+
+
+
+summary_table = document.add_table(rows=3, cols=2)
+
+summary_table.alignment = WD_TABLE_ALIGNMENT.CENTER
+
+summary_table.style = "Table Grid"
+
+
+
+summary_table.rows[0].cells[0].text = "Overall Departmental Performance Assessment"
+
+summary_table.rows[0].cells[1].text = "_______________________________"
+
+
+
+summary_table.rows[1].cells[0].text = "Key Risks Identified"
+
+summary_table.rows[1].cells[1].text = "_______________________________"
+
+
+
+summary_table.rows[2].cells[0].text = "Strategic Recommendations"
+
+summary_table.rows[2].cells[1].text = "_______________________________"
+
+
+
+# Save file
+
+file_path = "/mnt/data/Corporate_Departmental_Performance_Report_Template.docx"
+
+document.save(file_path)
+
+
+
+file_path
